@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar PK &amp; PM — SNBT 2027</title>
+<style>
+  :root{--ink:#1d1d1b;--mut:#6d6c66;--line:#e5e2da;--bg:#faf9f5;--card:#fff;--ok:#1f7a46;--okbg:#eaf5ee;--no:#b3341f;--nobg:#fdeeeb;--blue:#215ea3;--bluebg:#eef3fa;--amb:#9a6a12;--ambbg:#fbf3e2}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:16px;line-height:1.6}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .barin{max-width:780px;margin:0 auto;padding:10px 18px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{background:none;border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:6px 0;color:var(--ink);letter-spacing:-.2px}
+  .baractions{margin-left:auto;display:flex;gap:6px}
+  .navbtn{font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+  .navbtn:hover{background:#f2efe7}
+  .badge{display:inline-block;min-width:18px;text-align:center;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:0 5px;margin-left:2px}
+  .badge.zero{background:#d8d4ca;color:#6d6c66}
+  .progwrap{width:100%;height:3px;background:transparent;margin-top:8px}
+  .prog{height:3px;width:0;background:var(--ink);transition:width .3s}
+  main{max-width:780px;margin:0 auto;padding:22px 18px 90px}
+  h1{font-size:24px;line-height:1.25;letter-spacing:-.3px;margin:6px 0 4px}
+  h2{font-size:17px;margin:26px 0 10px}
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:22px 0 8px}
+  p{margin:10px 0}
+  .crumb{font-size:12.5px;color:var(--mut);margin-top:4px}
+  .hint{font-size:13px;color:var(--mut)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .hero{border-left:4px solid var(--ink)}
+  .btn{font:inherit;font-size:15px;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+  .btn:hover{opacity:.9}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+  .btn.sm{font-size:13.5px;padding:7px 12px;border-radius:8px}
+  .btn:disabled{opacity:.4;cursor:default}
+  .foot{display:flex;gap:8px;align-items:center;margin-top:18px}
+  .steps{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .step.s-p{border-color:transparent;background:transparent;padding:2px 2px}
+  .step.s-p p{margin:0}
+  .step.box{border-left:4px solid var(--blue);background:var(--bluebg);border-top-color:transparent;border-right-color:transparent;border-bottom-color:transparent}
+  .bt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+  .step.box .bt{color:var(--blue)}
+  .step.contoh{background:#fffdf7;border-left:4px solid var(--amb)}
+  .step.contoh .bt{color:var(--amb)}
+  .q{font-size:16.5px;font-weight:600;margin:2px 0 10px}
+  .step.contoh .q{font-weight:500}
+  .rng{margin:4px 0 8px 20px;padding:0}
+  .rng li{margin:4px 0}
+  .jawab{margin-top:8px;font-size:15px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:#f0ede4;color:var(--mut);margin-bottom:8px}
+  .step.cek .tag{background:#eef3fa;color:var(--blue)}
+  .step.soal .tag{background:#f3efe6;color:#7a6a45}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{font:inherit;font-size:15px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink);display:flex;gap:10px}
+  .opt:hover{border-color:#c9c4b7;background:#fcfbf8}
+  .opt::before{content:"";width:20px;height:20px;flex:none;border:1.5px solid #c9c4b7;border-radius:50%;margin-top:2px}
+  .opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+  .opt.ok::before{background:var(--ok);border-color:var(--ok)}
+  .opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+  .opt.no::before{background:var(--no);border-color:var(--no)}
+  .opt[disabled]{cursor:default;opacity:1}
+  .fb{font-size:14.5px;margin-top:10px;padding:10px 12px;border-radius:8px;line-height:1.5}
+  .fb.ok{background:var(--okbg);color:#155c33}
+  .fb.no{background:var(--nobg);color:#8c2716}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .lessonrow{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+  .lessonrow:last-child{border-bottom:0}
+  .lessonrow .num{width:26px;height:26px;flex:none;border-radius:50%;background:#f0ede4;color:var(--mut);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .lessonrow.done .num{background:var(--ok);color:#fff}
+  .lessonrow .ttl{font-size:15px;font-weight:600;line-height:1.35}
+  .lessonrow .meta{font-size:12.5px;color:var(--mut)}
+  .lessonrow .go{margin-left:auto;font-size:13px;color:var(--blue);white-space:nowrap}
+  .modhead{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+  .modhead .nama{font-size:17px;font-weight:700}
+  .modhead .cat{font-size:12.5px;color:var(--mut)}
+  .pill{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#bfe0cb;background:var(--okbg)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{font-size:22px;display:block;letter-spacing:-.5px}
+  .stat small{color:var(--mut);font-size:12.5px}
+  .bigres{font-size:40px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+  a{color:var(--blue)}
+  .muted{color:var(--mut);font-size:13.5px}
+  .chips{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+  .chip{font:inherit;font-size:14.5px;text-align:left;background:#fff;border:1.5px dashed #c9c4b7;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:var(--ink);background:#fcfbf8}
+  .chip.used{opacity:.35;text-decoration:line-through;cursor:default}
+  .chip.bad{border-color:var(--no);background:var(--nobg);color:var(--no)}
+  ol.ord{margin:10px 0 0 20px;padding:0}
+  ol.ord li{margin:5px 0}
+  ol.ord li.ph{color:var(--mut);list-style:none;margin-left:-20px}
+  .frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.05;margin:0 2px;white-space:nowrap}
+  .frac .fn{display:block;border-bottom:1.3px solid currentColor;padding:0 2px}
+  .frac .fd{display:block;padding:0 2px}
+  .reviewcard{border-left:4px solid var(--amb)}
+  footer{max-width:780px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-size:12.5px}
+  @media (max-width:520px){body{font-size:15.5px}main{padding:16px 14px 80px}h1{font-size:21px}.barin{padding:8px 14px 0}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="barin">
+    <button class="brand" onclick="go('')">Belajar PK · PM</button>
+    <div class="baractions">
+      <button class="navbtn" onclick="go('drill')">Drill</button>
+      <button class="navbtn" onclick="go('prosedur')">Prosedur <span id="bCek" class="badge zero">0</span></button>
+      <button class="navbtn" onclick="go('review')">Review <span id="bDue" class="badge zero">0</span></button>
+      <button class="navbtn" onclick="go('log')">Log Salah <span id="bLog" class="badge zero">0</span></button>
+    </div>
+    <div class="progwrap"><div class="prog" id="prog"></div></div>
+  </div>
+</div>
+
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+window.MODUL=[];
+window.ADD_MODUL=function(m){window.MODUL.push(m);};
+/*__DATA__*/
+
+var KEY='snbt700-v1', DAY=86400000;
+var S={lessons:{},log:{},uji:{},streak:{hari:0,tgl:''},skills:{},pros:{}};
+try{var raw=localStorage.getItem(KEY); if(raw){var p=JSON.parse(raw); for(var k in p) S[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+var LESSONS=[];
+window.MODUL.forEach(function(m){
+  m.pelajaran.forEach(function(pl,i){ LESSONS.push(Object.assign({},pl,{modul:m,idx:i})); });
+});
+var QMAP={};
+LESSONS.forEach(function(les){
+  les.langkah.forEach(function(st,i){
+    if(st.t==='cek'||st.t==='soal'){
+      if(typeof st.benar==='string'){ st.benar=st.pilihan.indexOf(st.benar); }
+      var qid=les.id+'#'+i; st.qid=qid;
+      QMAP[qid]={qid:qid,q:st.q,pilihan:st.pilihan,benar:st.benar,bahas:st.bahas,lessonId:les.id,modulId:les.modul.id,judul:les.judul};
+    }
+  });
+});
+
+function fmt(s){
+  if(s===null||s===undefined) return '';
+  return String(s).replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,function(m,a,b){
+    return '<span class="frac"><span class="fn">'+a+'</span><span class="fd">'+b+'</span></span>';
+  });
+}
+function materialize(qid){
+  var src=QMAP[qid]||{q:'',pilihan:['-'],benar:0,bahas:''};
+  var o=null;
+  if(window.GENMAP&&window.GEN&&GENMAP[qid]&&GEN[GENMAP[qid]]){
+    try{ o=GEN[GENMAP[qid]](); }catch(err){ o=null; }
+  }
+  if(!o) o={q:src.q,pilihan:src.pilihan.slice(),benar:src.benar,bahas:src.bahas};
+  var bt=(typeof o.benar==='number')?o.pilihan[o.benar]:o.benar;
+  var opts=shuffle((o.pilihan||[]).slice());
+  if(opts.indexOf(bt)<0 || opts.length<2){ opts=(o.pilihan||[]).slice(); }
+  return {qid:qid,q:o.q,pilihan:opts,benar:opts.indexOf(bt),bt:bt,bahas:o.bahas};
+}
+var app=document.getElementById('app'); var L=null,U=null,R=null;
+
+function go(x){ var h='#/'+x; if(location.hash===h){router();} else location.hash=h; }
+function tandaiHari(){
+  var t=new Date().toDateString(); if(S.streak.tgl===t) return;
+  var y=new Date(Date.now()-DAY).toDateString();
+  S.streak.hari=(S.streak.tgl===y)?((S.streak.hari||1)+1):1;
+  S.streak.tgl=t; save();
+}
+function dueList(){
+  return Object.keys(S.log).map(function(k){return S.log[k];})
+    .filter(function(e){return !e.due||e.due<=Date.now();})
+    .sort(function(a,b){return (a.due||0)-(b.due||0);});
+}
+var INTERVAL=[1,3,7,14,30,60];
+function dueSkills(){ return Object.keys(S.skills||{}).filter(function(k){return S.skills[k].due<=Date.now();}).sort(function(a,b){return S.skills[a].due-S.skills[b].due;}); }
+function lesById(id){ return LESSONS.filter(function(l){return l.id===id;})[0]; }
+function skillPass(id){ var k=S.skills[id]||{fase:0,lulus:0,gagal:0}; k.fase=Math.min((k.fase||0)+1,INTERVAL.length-1); k.lulus=(k.lulus||0)+1; k.gagal=0; k.due=Date.now()+INTERVAL[k.fase]*DAY; k.last=Date.now(); S.skills[id]=k; save(); }
+function skillFail(id){ var k=S.skills[id]||{fase:0,lulus:0,gagal:0}; k.fase=0; k.gagal=(k.gagal||0)+1; k.due=Date.now()+DAY; k.last=Date.now(); S.skills[id]=k; save(); }
+function badge(id,n){var el=document.getElementById(id); if(!el)return; el.textContent=n; el.className='badge'+(n?'':' zero');}
+function refresh(){
+  var selesai=LESSONS.filter(function(l){return S.lessons[l.id]&&S.lessons[l.id].selesai;}).length;
+  var pct=LESSONS.length?Math.round(100*selesai/LESSONS.length):0;
+  document.getElementById('prog').style.width=pct+'%';
+  badge('bDue',dueList().length); badge('bLog',Object.keys(S.log).length); badge('bCek',dueSkills().length);
+  document.getElementById('foot').innerHTML='Progres '+selesai+'/'+LESSONS.length+' pelajaran · prosedur hafal '+Object.keys(S.pros||{}).length+' · streak '+S.streak.hari+' hari · <a href="#/panduan">Cara pakai</a> · <a href="javascript:resetSemua()">Reset progres</a>';
+}
+function resetSemua(){
+  if(confirm('Hapus semua progres, log salah, dan riwayat?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+}
+
+/* ---------------- HOME ---------------- */
+function viewHome(){
+  var selesai=LESSONS.filter(function(l){return S.lessons[l.id]&&S.lessons[l.id].selesai;}).length;
+  var nxt=LESSONS.filter(function(l){return !(S.lessons[l.id]&&S.lessons[l.id].selesai);})[0];
+  var due=dueList();
+  var ds=dueSkills();
+  var lemah=Object.keys(S.skills||{}).filter(function(k){return (S.skills[k].gagal||0)>=2;});
+  var atas='';
+  if(ds.length){
+    var l0=lesById(ds[0]);
+    atas+='<div class="card" style="border-left:4px solid var(--blue)"><b>Cek prosedur jatuh tempo: '+ds.length+'</b>'+
+       '<div class="hint">Prosedur yang lu pelajari beberapa hari lalu dicek lagi — angka baru, tanpa lihat catatan.'+(l0?' Sekarang: <b>'+l0.judul+'</b>':'')+'</div>'+
+       '<div class="foot"><button class="btn" onclick="go(\'cek/'+ds[0]+'\')">Cek prosedur (3 soal) →</button></div></div>';
+  }
+  if(lemah.length){ var l1=lesById(lemah[0]);
+    atas+='<div class="card" style="border-left:4px solid var(--no)"><b>Sering lupa: '+(l1?l1.judul:lemah[0])+'</b><div class="hint">Sudah 2 kali gagal cek prosedur. Ulangi pelajarannya dulu sebelum lanjut ke topik baru.</div><div class="foot"><button class="btn ghost" onclick="go(\'pelajaran/'+lemah[0]+'\')">Ulangi pelajaran →</button></div></div>';
+  }
+  var h=atas+'<div class="card hero">';
+  if(nxt){
+    h+='<div class="bt">Lanjut belajar</div><div style="font-size:20px;font-weight:700;letter-spacing:-.3px">'+nxt.judul+'</div>'+
+       '<div class="hint">'+nxt.modul.grup+' · '+nxt.modul.nama+' · pelajaran ke-'+(nxt.idx+1)+' · '+nxt.langkah.filter(function(s){return s.t==='cek'||s.t==='soal';}).length+' soal</div>'+
+       '<div class="foot"><button class="btn" onclick="go(\'pelajaran/'+nxt.id+'\')">Mulai sekarang →</button></div>';
+  } else {
+    h+='<div class="bt">Semua pelajaran selesai</div><div style="font-size:18px;font-weight:600">Sekarang uji campuran tiap topik.</div>';
+  }
+  h+='</div>';
+  if(due.length){
+    h+='<div class="card" style="border-left:4px solid var(--amb)"><b>Review hari ini: '+due.length+' soal</b>'+
+       '<div class="hint">Ini soal yang pernah lu salah. Ngulang yang salah itu yang bikin nilai naik — bukan nambah soal baru.</div>'+
+       '<div class="foot"><button class="btn ghost" onclick="go(\'review\')">Kerjakan review →</button></div></div>';
+  }
+  h+='<div class="grid2">'+
+     '<div class="stat"><b>'+selesai+'/'+LESSONS.length+'</b><small>pelajaran lulus (skor ≥ 80%)</small></div>'+
+     '<div class="stat"><b>'+Object.keys(S.log).length+'</b><small>soal ada di Log Salah</small></div>'+
+     '<div class="stat"><b>'+S.streak.hari+'</b><small>hari berturut-turut belajar</small></div>'+
+     '<div class="stat"><b>'+Object.keys(S.pros||{}).length+'/'+Object.keys(window.PROSEDUR||{}).length+'</b><small>prosedur hafal (urutan langkah)</small></div>'+
+     '</div>';
+
+  var grup=['PANDUAN','PK','PM'], gjudul={PANDUAN:'Panduan — cara belajar (baca ini dulu, 3 menit)',PK:'PK — Pengetahuan Kuantitatif (20 soal, 20 menit)',PM:'PM — Penalaran Matematika (20 soal, 42 menit)'};
+  grup.forEach(function(g){
+    h+='<h2>'+gjudul[g]+'</h2>';
+    window.MODUL.filter(function(m){return m.grup===g;}).forEach(function(m){
+      var done=m.pelajaran.filter(function(pl){return S.lessons[pl.id]&&S.lessons[pl.id].selesai;}).length;
+      var uj=S.uji[m.id];
+      h+='<div class="card"><div class="modhead"><div><div class="nama">'+m.nama+'</div><div class="cat">'+m.catatan+'</div></div>'+
+         '<div class="pill'+(done===m.pelajaran.length?' ok':'')+'">'+done+'/'+m.pelajaran.length+'</div></div><div>';
+      m.pelajaran.forEach(function(pl,i){
+        var st=S.lessons[pl.id]||{};
+        var cls='lessonrow'+(st.selesai?' done':'');
+        h+='<div class="'+cls+'" onclick="go(\'pelajaran/'+pl.id+'\')"><div class="num">'+(st.selesai?'✓':(i+1))+'</div>'+
+           '<div><div class="ttl">'+pl.judul+'</div><div class="meta">'+(st.skor?('skor '+st.skor+'%'):pl.sub||'')+'</div></div>'+
+           '<div class="go">'+(st.selesai?'ulangi':'buka')+' →</div></div>';
+      });
+      h+='</div>';
+      if(done===m.pelajaran.length){
+        h+='<div class="foot"><button class="btn ghost sm" onclick="go(\'uji/'+m.id+'\')">Uji topik: 10 soal campuran'+(uj?' (terbaik '+uj.skor+'%)':'')+'</button></div>';
+      }
+      h+='</div>';
+    });
+  });
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+
+/* ---------------- PELAJARAN ---------------- */
+function openLesson(id){
+  var les=LESSONS.filter(function(x){return x.id===id;})[0];
+  if(!les){go('');return;}
+  L={les:les,ptr:0,ans:{},first:{},rev:{},mat:{}};
+  tandaiHari(); refresh(); renderLesson(false);
+}
+function revStep(i){ L.rev[i]=(L.rev[i]||0)+1; renderLesson(true); }
+function pick(k){
+  if(!L) return; var i=L.ptr, st=L.les.langkah[i]; if(!st||(st.t!=='cek'&&st.t!=='soal')) return;
+  if(L.ans[i]&&L.ans[i].ok) return;
+  if(!L.mat[i]) L.mat[i]=materialize(st.qid);
+  var m=L.mat[i], ok=(k===m.benar);
+  if(L.first[i]===undefined) L.first[i]=ok;
+  L.ans[i]={k:k,ok:ok};
+  if(!ok){
+    var e=S.log[st.qid]||{};
+    e.qid=st.qid; e.q=m.q; e.pilihan=m.pilihan; e.benar=m.benar; e.bahas=m.bahas;
+    e.lessonId=L.les.id; e.judul=L.les.judul; e.modul=L.les.modul.nama;
+    e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1;
+    S.log[st.qid]=e; save(); refresh();
+  }
+  renderLesson(true);
+}
+function stepNext(){
+  if(!L) return;
+  L.ptr++;
+  if(L.ptr>=L.les.langkah.length){ openProsedur(L.les,true); return; }
+  renderLesson(true);
+}
+function stepHTML(i){
+  var st=L.les.langkah[i], a=L.ans[i], h='';
+  if(st.t==='p') return '<div class="step s-p"><p>'+fmt(st.isi)+'</p></div>';
+  if(st.t==='box') return '<div class="step box"><div class="bt">'+(st.judul||'Catatan')+'</div>'+fmt(st.isi)+'</div>';
+  if(st.t==='contoh'){
+    var n=L.rev[i]||0;
+    h+='<div class="step contoh"><div class="bt">Contoh'+(st.judul?' · '+st.judul:'')+'</div><div class="q">'+fmt(st.soal)+'</div><ol class="rng">';
+    for(var j=0;j<n;j++) h+='<li>'+fmt(st.langkah[j])+'</li>';
+    h+='</ol>';
+    if(n<st.langkah.length) h+='<button class="btn ghost sm" onclick="revStep('+i+')">Lihat langkah '+(n+1)+' dari '+st.langkah.length+'</button>';
+    else h+='<div class="jawab">Jawaban: <b>'+fmt(st.jawab)+'</b></div>';
+    return h+'</div>';
+  }
+  var m=L.mat[i]; if(!m){ m=materialize(st.qid); L.mat[i]=m; }
+  h+='<div class="step '+(st.t==='cek'?'cek':'soal')+'" id="step-'+i+'"><div class="tag">'+(st.t==='cek'?'Cek paham':'Latihan')+'</div><div class="q">'+fmt(m.q)+'</div><div class="opts">';
+  m.pilihan.forEach(function(o,k){
+    var cls='opt';
+    if(a){ if(k===m.benar) cls+=' ok'; else if(k===a.k) cls+=' no'; }
+    h+='<button class="'+cls+'"'+(a&&a.ok?' disabled':'')+' onclick="pick('+k+')">'+fmt(o)+'</button>';
+  });
+  h+='</div>';
+  if(a){
+    if(a.ok) h+='<div class="fb ok"><b>Benar.</b> '+fmt(m.bahas)+'</div>';
+    else h+='<div class="fb no"><b>Belum tepat.</b> '+fmt(m.bahas)+'<br>Baca lagi, lalu <b>coba lagi</b> — pilih jawaban yang benar.</div>';
+  }
+  return h+'</div>';
+}
+function renderLesson(scroll){
+  var les=L.les;
+  var totalSteps=les.langkah.length;
+  var qTotal=les.langkah.filter(function(s){return s.t==='cek'||s.t==='soal';}).length;
+  var h='<div class="crumb">'+les.modul.grup+' · '+les.modul.nama+' · pelajaran '+(les.idx+1)+'/'+les.modul.pelajaran.length+' · '+qTotal+' soal</div>'+
+        '<h1>'+les.judul+'</h1>'+
+        '<div class="hint">Ikuti urut dari atas. Tiap pertanyaan harus dijawab benar dulu untuk lanjut. Kalau salah, baca penjelasannya lalu coba lagi.</div>'+
+        '<div class="steps" id="steps">';
+  for(var i=0;i<=Math.min(L.ptr,totalSteps-1);i++) h+=stepHTML(i);
+  h+='</div>';
+  if(L.ptr<totalSteps){
+    var st=les.langkah[L.ptr], isQ=(st.t==='cek'||st.t==='soal');
+    if(!isQ||(L.ans[L.ptr]&&L.ans[L.ptr].ok)) h+='<div class="foot"><button class="btn" onclick="stepNext()">Lanjut →</button></div>';
+  }
+  app.innerHTML=h;
+  if(scroll) window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  else window.scrollTo(0,0);
+  refresh();
+}
+function finishLesson(){
+  var les=L.les;
+  var qs=les.langkah.map(function(s,i){return {s:s,i:i};}).filter(function(x){return x.s.t==='cek'||x.s.t==='soal';});
+  var benar=qs.filter(function(x){return L.first[x.i];}).length;
+  var skor=Math.round(100*benar/qs.length);
+  var prev=S.lessons[les.id]||{};
+  if(skor>=80){ S.lessons[les.id]={selesai:true,skor:Math.max(skor,prev.skor||0),tgl:Date.now()}; }
+  else if(!prev.selesai){ S.lessons[les.id]={selesai:false,skor:skor,tgl:Date.now()}; }
+  if(skor>=80 && window.PROSEDUR && PROSEDUR[les.id]){
+    var kk=S.skills[les.id]; if(!kk){ S.skills[les.id]={fase:0,due:Date.now()+DAY,lulus:0,gagal:0}; } else { kk.due=Date.now()+DAY; }
+  }
+  save();
+  var need=Math.ceil(qs.length*0.8);
+  var idx=LESSONS.map(function(x){return x.id;}).indexOf(les.id);
+  var nxt=LESSONS[idx+1];
+  var h='<div class="card hero"><div class="bt">Selesai · '+les.judul+'</div><div class="bigres">'+skor+'%</div>'+
+        '<div class="hint">'+benar+' benar dari '+qs.length+' soal (percobaan pertama)</div>';
+  if(skor>=80){
+    h+='<p><b>Lulus.</b> Targetnya '+need+' dari '+qs.length+' — lu sudah lewat. Dua hal akan balik lagi: soal yang tadi salah (menu Review) dan <b>prosedur topik ini</b> (menu Cek prosedur — besok, lalu 3, 7, 14, 30 hari lagi, pakai angka baru).</p>';
+    if(nxt) h+='<div class="foot"><button class="btn" onclick="go(\'pelajaran/'+nxt.id+'\')">Lanjut: '+nxt.judul+' →</button>'+(window.PROSEDUR&&PROSEDUR[les.id]?'<button class="btn ghost" onclick="go(\'drill/les:'+les.id+'\')">Drill topik ini</button>':'')+'<button class="btn ghost" onclick="go(\'\')">Beranda</button></div>';
+    else h+='<div class="foot"><button class="btn" onclick="go(\'\')">Ke beranda</button></div>';
+  } else {
+    h+='<p><b>Belum lulus.</b> Targetnya '+need+' dari '+qs.length+'. Jangan lanjut dulu — ulangi pelajaran ini. Baca lagi bagian yang tadi bikin salah, lalu kerjakan ulang.</p>'+
+       '<div class="foot"><button class="btn" onclick="go(\'pelajaran/'+les.id+'\')">Ulangi pelajaran ini</button>'+
+       (nxt?'<button class="btn ghost" onclick="go(\'pelajaran/'+nxt.id+'\')">Lanjut saja (tidak disarankan)</button>':'')+'</div>';
+  }
+  h+='</div>';
+  if(Object.keys(S.log).length) h+='<p class="muted">Yang tadi salah sudah masuk <a href="#/log">Log Salah</a>. Jangan dihapus sampai lu bisa kerjain lagi tanpa lihat.</p>';
+  app.innerHTML=h; window.scrollTo(0,0); refresh();
+}
+
+/* ---------------- UJI TOPIK ---------------- */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function openUji(mid){
+  var m=window.MODUL.filter(function(x){return x.id===mid;})[0]; if(!m){go('');return;}
+  var pool=[];
+  m.pelajaran.forEach(function(pl){ pl.langkah.forEach(function(st){ if(st.t==='cek'||st.t==='soal') pool.push(st.qid); }); });
+  var qids=shuffle(pool.slice()).slice(0,Math.min(10,pool.length));
+  U={m:m,qs:qids.map(function(q){return materialize(q);}),i:0,benar:0,chosen:null,log:[]};
+  tandaiHari(); renderUji();
+}
+function ujiPick(k){
+  if(!U||U.chosen!==null) return;
+  var it=U.qs[U.i]; U.chosen=k; var ok=(k===it.benar);
+  if(ok) U.benar++; U.log.push({qid:it.qid,k:k,ok:ok});
+  if(!ok){ var qm=QMAP[it.qid]||{}; var e=S.log[it.qid]||{qid:it.qid,tgl:0,fase:0,ulang:0};
+    e.qid=it.qid; e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
+    e.judul=qm.judul||''; e.modul=U.m.nama;
+    e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1; S.log[it.qid]=e; save(); }
+  renderUji();
+}
+function ujiNext(){ if(!U||U.chosen===null) return; U.i++; U.chosen=null; renderUji(); }
+function renderUji(){
+  var m=U.m;
+  if(U.i>=U.qs.length){
+    var skor=Math.round(100*U.benar/U.qs.length);
+    var prev=S.uji[m.id];
+    if(!prev||skor>prev.skor){ S.uji[m.id]={skor:skor,tgl:Date.now()}; save(); }
+    var h='<div class="crumb">Uji topik · '+m.grup+' · '+m.nama+'</div><div class="card hero"><div class="bt">Hasil</div><div class="bigres">'+skor+'%</div><div class="hint">'+U.benar+' benar dari '+U.qs.length+' soal</div>';
+    if(U.benar>=8) h+='<p><b>Lulus (target 8/10).</b> Topik ini sudah layak ditinggal — rawat lewat Review.</p>';
+    else h+='<p><b>Belum lulus.</b> Ulang pelajaran di topik ini yang belum hijau, lalu uji lagi. Ingat: yang salah sudah otomatis masuk Log Salah.</p>';
+    h+='<div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button><button class="btn ghost" onclick="openUji(\''+m.id+'\')">Uji ulang</button></div></div>';
+    app.innerHTML=h; window.scrollTo(0,0); refresh(); return;
+  }
+  var it=U.qs[U.i], k=U.chosen;
+  var h='<div class="crumb">Uji topik · '+m.grup+' · '+m.nama+' · soal '+(U.i+1)+'/'+U.qs.length+'</div><div class="hint">Tanpa timer. Boleh coret-coret di kertas.</div>'+
+        '<div class="step" style="margin-top:12px"><div class="tag">Soal '+(U.i+1)+'</div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
+  it.pilihan.forEach(function(o,j){
+    var cls='opt'; if(k!==null){ if(j===it.benar) cls+=' ok'; else if(j===k) cls+=' no'; }
+    h+='<button class="'+cls+'"'+(k!==null?' disabled':'')+' onclick="ujiPick('+j+')">'+fmt(o)+'</button>';
+  });
+  h+='</div>';
+  if(k!==null) h+='<div class="fb '+(k===it.benar?'ok':'no')+'"><b>'+(k===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" onclick="ujiNext()">'+(U.i+1<U.qs.length?'Soal berikutnya →':'Lihat hasil →')+'</button></div>';
+  app.innerHTML=h+'</div>'; window.scrollTo(0,0); refresh();
+}
+
+/* ---------------- REVIEW ---------------- */
+function freshItem(e){
+  var o=null;
+  if(window.GENMAP&&window.GEN&&GENMAP[e.qid]&&GEN[GENMAP[e.qid]]){
+    try{ var g=GEN[GENMAP[e.qid]](); var bt=(typeof g.benar==='number')?g.pilihan[g.benar]:g.benar;
+      var opts=shuffle(g.pilihan.slice()); o={qid:e.qid,q:g.q,pilihan:opts,benar:opts.indexOf(bt),bahas:g.bahas}; }catch(err){ o=null; }
+  }
+  if(!o){ var bt2=e.pilihan[e.benar]; var o2=shuffle(e.pilihan.slice()); o={qid:e.qid,q:e.q,pilihan:o2,benar:o2.indexOf(bt2),bahas:e.bahas}; }
+  return o;
+}
+function openReview(){ R={list:dueList(),i:0,chosen:null,ok:null,item:null}; renderReview(); }
+function revPick(k){
+  if(!R||R.chosen!==null) return;
+  var e=R.list[R.i], it=R.item; R.chosen=k; var ok=(k===it.benar); R.ok=ok;
+  e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
+  if(ok){
+    e.fase=Math.min((e.fase||0)+1,5);
+    var iv=[1,3,7,14,30][Math.min(e.fase,4)];
+    e.due=Date.now()+iv*DAY; e.lastOk=Date.now();
+  } else { e.fase=0; e.due=Date.now()+DAY; e.jawab=k; e.ulang=(e.ulang||0)+1; }
+  S.log[e.qid]=e; save(); refresh(); renderReview();
+}
+function revNext(){ if(!R||R.chosen===null) return; R.i++; R.chosen=null; R.ok=null; R.item=null; if(R.i>=R.list.length){R.i=R.list.length;} renderReview(); }
+function renderReview(){
+  if(R.i>=R.list.length){
+    app.innerHTML='<div class="card hero"><div class="bt">Review</div><div style="font-size:20px;font-weight:700">Beres untuk hari ini ✓</div><p class="muted">Tidak ada soal yang jatuh tempo. Kembali besok — soal yang lu benar hari ini akan muncul lagi 3 hari lagi. Jangan buka soal baru kalau masih ada yang bisa diulang.</p><div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button></div></div>';
+    window.scrollTo(0,0); return;
+  }
+  var e=R.list[R.i];
+  if(!R.item) R.item=freshItem(e);
+  var it=R.item, k=R.chosen;
+  var h='<div class="crumb">Review · '+(R.i+1)+'/'+R.list.length+'</div><div class="hint">Soal yang pernah lu salah'+(e.modul?' · '+e.modul:'')+(e.judul?' · '+e.judul:'')+'</div>'+
+        '<div class="step reviewcard" style="margin-top:12px"><div class="tag">Ulang'+(it.q!==e.q?' · angka baru':'')+'</div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
+  it.pilihan.forEach(function(o,j){
+    var cls='opt'; if(k!==null){ if(j===it.benar) cls+=' ok'; else if(j===k) cls+=' no'; }
+    h+='<button class="'+cls+'"'+(k!==null?' disabled':'')+' onclick="revPick('+j+')">'+fmt(o)+'</button>';
+  });
+  h+='</div>';
+  if(k!==null) h+='<div class="fb '+(R.ok?'ok':'no')+'"><b>'+(R.ok?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" onclick="revNext()">'+(R.i+1<R.list.length?'Berikutnya →':'Selesai →')+'</button></div>';
+  app.innerHTML=h+'</div>'; window.scrollTo(0,0);
+}
+
+/* ---------------- LOG SALAH ---------------- */
+function viewLog(){
+  var keys=Object.keys(S.log);
+  var h='<h1>Log Salah</h1><p class="hint">Semua soal yang pernah lu jawab salah. Yang ini nilainya paling mahal: ngerjain ulang yang salah lebih berguna daripada nambah soal baru.</p>';
+  if(!keys.length){ h+='<div class="card">Belum ada. Kosong itu bagus.</div>'; app.innerHTML=h; refresh(); return; }
+  var arr=keys.map(function(k){return S.log[k];}).sort(function(a,b){return (b.tgl||0)-(a.tgl||0);});
+  h+='<div class="list">';
+  arr.forEach(function(e){
+    var due=(e.due&&e.due<=Date.now());
+    h+='<div class="card"><div class="row"><div class="tag">'+(e.modul||'')+(e.judul?' · '+e.judul:'')+'</div>'+
+       '<button class="btn ghost sm" onclick="hapusLog(\''+e.qid+'\')">Hapus</button></div>'+
+       '<div class="q">'+fmt(e.q)+'</div>'+
+       '<div class="muted">Jawaban lu: <span style="color:var(--no)">'+fmt(e.pilihan[e.jawab])+'</span> · Benar: <span style="color:var(--ok)">'+fmt(e.pilihan[e.benar])+'</span></div>'+
+       '<div class="fb ok" style="margin-top:8px">'+fmt(e.bahas)+'</div>'+
+       '<div class="muted" style="margin-top:6px">'+(due?'Jatuh tempo review sekarang.':'Muncul di review '+new Date(e.due).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+(e.fase? ' · fase '+e.fase:''))+'</div>'+
+       '</div>';
+  });
+  h+='</div>';
+  app.innerHTML=h; window.scrollTo(0,0); refresh();
+}
+function hapusLog(qid){ delete S.log[qid]; save(); viewLog(); }
+
+/* ---------------- PANDUAN ---------------- */
+function viewPanduan(){
+  app.innerHTML='<h1>Cara pakai media ini</h1>'+
+  '<p>Lu nggak perlu tahu cara belajar. Tinggal ikuti urutan di beranda. Aturannya cuma lima:</p>'+
+  '<ol><li><b>Satu pelajaran per sesi (30–40 menit).</b> Buka, baca dari atas, jawab tiap pertanyaan, klik Lanjut. Jangan loncat ke bawah.</li>'+
+  '<li><b>Semua pertanyaan harus benar untuk lanjut.</b> Kalau salah, baca penjelasannya, coba lagi. Itu memang jalannya.</li>'+
+  '<li><b>Lulus = 80% percobaan pertama.</b> Kalau di bawah itu, ulangi pelajarannya besok. Jangan lanjut ke pelajaran berikutnya.</li>'+
+  '<li><b>Review tiap kali buka.</b> Kalau tombol Review ada angkanya, kerjakan itu dulu sebelum pelajaran baru — 10 menit aja.</li>'+
+  '<li><b>Yang salah masuk Log Salah otomatis.</b> 3 hari setelahnya dia muncul di Review. Jawab benar tanpa lihat → jadwal ulangnya makin jauh (3, 7, 14, 30 hari). Jawab salah → ulang lagi besok.</li>'+
+  '<li><b>Soal hitungan dinamis.</b> Tiap kali pelajaran (atau soal Review) dibuka lagi, angkanya diacak ulang — jadi nggak bisa dihafal. Soal konsep/definisi teksnya tetap, tapi urutan pilihannya selalu diacak.</li>'+
+  '<li><b>Kartu prosedur.</b> Tiap selesai pelajaran, lu harus menyusun urutan langkahnya dari ingatan. Itu yang bikin lu hafal <i>caranya</i>, bukan cuma jawabannya.</li>'+
+  '<li><b>Cek prosedur (berkala).</b> 1 hari, lalu 3, 7, 14, 30 hari setelah lulus, app ngecek lagi pakai 3 soal angka baru — walaupun lu nggak salah. Lulus (≥2 dari 3) → jaraknya makin jauh. Gagal → diulang besok dan pelajarannya disuruh ulang.</li></ol>'+
+  '<p class="muted">Urutan pelajarannya disusun dari prasyarat: bilangan → aljabar → geometri → statistika/peluang. Itu urutan yang membuat tiap pelajaran berikutnya masuk akal. Kalau terasa berat di tengah, berarti ada pelajaran prasyarat yang belum lulus — balik ke situ.</p>'+
+  '<p class="muted">Data progres disimpan di browser ini (localStorage). Kalau buka dari HP/browser lain, progresnya mulai dari nol. Jangan pakai mode privat/incognito.</p>'+
+  '<div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button></div>';
+  window.scrollTo(0,0);
+}
+
+/* ---------------- KARTU PROSEDUR ---------------- */
+var PR=null;
+function openProsedur(lesId, dariPelajaran){
+  var les=(typeof lesId==='string')?lesById(lesId):lesId;
+  var pr=(window.PROSEDUR&&PROSEDUR[les.id]);
+  if(!pr){ if(dariPelajaran) finishLesson(); else go('prosedur'); return; }
+  var idx=pr.langkah.map(function(_,i){return i;});
+  PR={les:les,pr:pr,pool:shuffle(idx),order:[],wrongChip:null,pesan:'',ok:false,dari:!!dariPelajaran};
+  renderProsedur();
+}
+function prPick(i){
+  if(!PR||PR.ok||PR.order.indexOf(i)>=0) return;
+  if(i===PR.order.length){
+    PR.order.push(i); PR.pesan=''; PR.wrongChip=null;
+    if(PR.order.length===PR.pr.langkah.length){ PR.ok=true; S.pros[PR.les.id]=true; save(); refresh(); }
+    renderProsedur();
+  } else {
+    PR.wrongChip=i; PR.pesan='Langkah ke-'+(PR.order.length+1)+' belum tepat. Tanya diri sendiri: langkah mana yang paling awal dikerjakan?';
+    renderProsedur();
+    setTimeout(function(){ if(PR&&PR.wrongChip===i){ PR.wrongChip=null; renderProsedur(); } },1300);
+  }
+}
+function renderProsedur(){
+  var pr=PR.pr, les=PR.les, h='';
+  h+='<div class="crumb">Kartu prosedur · '+les.modul.grup+' · '+les.modul.nama+'</div>';
+  h+='<h1>'+pr.nama+'</h1>';
+  h+='<div class="hint">Dipakai kalau: '+String(pr.kapan).replace(/^Kalau /,'')+'</div>';
+  h+='<div class="step box" style="margin-top:12px"><div class="bt">Tugas</div>Susun urutan langkahnya <b>dari ingatan</b> — tanpa buka catatan. Klik langkah di bawah untuk mengisi urutan 1, 2, dst.</div>';
+  h+='<div class="bt" style="margin:14px 0 0">Langkah (diacak)</div>';
+  h+='<div class="chips">';
+  PR.pool.forEach(function(i){
+    var used=PR.order.indexOf(i)>=0;
+    var cls='chip'+(used?' used':'')+(PR.wrongChip===i?' bad':'');
+    h+='<button class="'+cls+'"'+(used||PR.ok?' disabled':'')+' onclick="prPick('+i+')">'+fmt(pr.langkah[i])+'</button>';
+  });
+  h+='</div><div class="bt" style="margin-top:14px">Urutan lu</div><ol class="ord">';
+  PR.order.forEach(function(i){ h+='<li>'+fmt(pr.langkah[i])+'</li>'; });
+  if(!PR.ok) h+='<li class="ph">'+(PR.order.length+1)+'. …</li>';
+  h+='</ol>';
+  if(PR.pesan&&!PR.ok) h+='<div class="fb no">'+PR.pesan+'</div>';
+  if(PR.ok){
+    h+='<div class="step box" style="border-left-color:var(--ok);background:var(--okbg)"><div class="bt" style="color:var(--ok)">Urutannya benar — ini yang harus dihafal</div><ol class="ord">';
+    pr.langkah.forEach(function(s){ h+='<li>'+fmt(s)+'</li>'; });
+    h+='</ol><div style="margin-top:8px"><b>Jebakan:</b> '+fmt(pr.jebakan)+'</div></div>';
+    h+=PR.dari?'<div class="foot"><button class="btn" onclick="finishLesson()">Lanjut ke hasil →</button></div>':'<div class="foot"><button class="btn" onclick="go(\'prosedur\')">Kembali ke daftar prosedur</button></div>';
+  }
+  app.innerHTML=h; window.scrollTo(0,PR.ok?document.body.scrollHeight:0); refresh();
+}
+function viewProsedur(){
+  var total=0, done=0, h='<h1>Prosedur</h1><p class="hint">Urutan langkah tiap topik — ini yang bikin lu bisa ngerjain soal yang angkanya beda-beda. Klik untuk menyusun ulang urutannya dari ingatan.</p>';
+  var cards='';
+  window.MODUL.forEach(function(m){
+    if(m.grup==='PANDUAN') return;
+    var rows='';
+    m.pelajaran.forEach(function(pl){
+      var pr=(window.PROSEDUR&&PROSEDUR[pl.id]); if(!pr) return;
+      total++; var ok=!!S.pros[pl.id]; if(ok) done++;
+      rows+='<div class="lessonrow'+(ok?' done':'')+'" onclick="openProsedur(\''+pl.id+'\',false)"><div class="num">'+(ok?'✓':'·')+'</div><div><div class="ttl">'+pr.nama+'</div><div class="meta">'+pl.judul+'</div></div><div class="go">'+(ok?'latih ulang':'susun')+' →</div></div>';
+    });
+    if(rows) cards+='<div class="card"><div class="modhead"><div class="nama">'+m.grup+' · '+m.nama+'</div></div>'+rows+'</div>';
+  });
+  h+='<div class="hint" style="margin-bottom:8px"><b>Hafal: '+done+'/'+total+' prosedur</b></div>'+cards;
+  app.innerHTML=h; window.scrollTo(0,0); refresh();
+}
+
+/* ---------------- CEK PROSEDUR (berkala) ---------------- */
+var C=null;
+function openCek(id){
+  var les=lesById(id); if(!les){go('');return;}
+  var pool=[]; les.langkah.forEach(function(st){ if(st.t==='cek'||st.t==='soal') pool.push(st.qid); });
+  var qids=shuffle(pool.slice()).slice(0,Math.min(3,pool.length));
+  C={les:les,qs:qids.map(function(q){return materialize(q);}),i:0,benar:0,chosen:null};
+  tandaiHari(); renderCek();
+}
+function cekPick(k){ if(!C||C.chosen!==null) return; var it=C.qs[C.i]; C.chosen=k; if(k===it.benar) C.benar++; renderCek(); }
+function cekNext(){ if(!C||C.chosen===null) return; C.i++; C.chosen=null; renderCek(); }
+function renderCek(){
+  var les=C.les;
+  if(C.i>=C.qs.length){
+    var lulus=C.benar>=2;
+    if(lulus) skillPass(les.id); else skillFail(les.id);
+    var k=S.skills[les.id]||{fase:0};
+    var h='<div class="crumb">Cek prosedur · '+les.modul.nama+'</div><div class="card hero"><div class="bt">Cek prosedur · '+les.judul+'</div><div class="bigres">'+C.benar+'/'+C.qs.length+'</div>';
+    if(lulus) h+='<p><b>Lulus.</b> Prosedur ini masih nempel. Pengecekan berikutnya '+INTERVAL[Math.min(k.fase,INTERVAL.length-1)]+' hari lagi, angka baru.</p>';
+    else h+='<p><b>Belum.</b> Berarti prosedur ini mulai lupa — normal. Ulangi pelajarannya dan susun ulang kartu prosedurnya, nanti dicek lagi besok.</p>';
+    h+='<div class="foot">'+(lulus?'':'<button class="btn" onclick="go(\'pelajaran/'+les.id+'\')">Ulangi pelajaran</button>')+'<button class="btn'+(lulus?'':' ghost')+'" onclick="go(\'\')">Beranda</button></div></div>';
+    app.innerHTML=h; window.scrollTo(0,0); refresh(); return;
+  }
+  var it=C.qs[C.i], k2=C.chosen;
+  var h='<div class="crumb">Cek prosedur · '+les.modul.nama+' · '+les.judul+' · '+(C.i+1)+'/'+C.qs.length+'</div><div class="hint">Angka baru, tanpa lihat catatan — ini cek prosedurnya, bukan hafalan jawaban.</div>'+
+    '<div class="step" style="margin-top:12px"><div class="tag">Soal '+(C.i+1)+'</div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
+  it.pilihan.forEach(function(o,j){ var cls='opt'; if(k2!==null){ if(j===it.benar) cls+=' ok'; else if(j===k2) cls+=' no'; }
+    h+='<button class="'+cls+'"'+(k2!==null?' disabled':'')+' onclick="cekPick('+j+')">'+fmt(o)+'</button>'; });
+  h+='</div>';
+  if(k2!==null) h+='<div class="fb '+(k2===it.benar?'ok':'no')+'"><b>'+(k2===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" onclick="cekNext()">'+(C.i+1<C.qs.length?'Berikutnya →':'Lihat hasil →')+'</button></div>';
+  app.innerHTML=h+'</div>'; window.scrollTo(0,0); refresh();
+}
+
+/* ---------------- DRILL ---------------- */
+var D=null;
+function drillPool(target){
+  var m;
+  if(target.indexOf('mod:')===0){ m=window.MODUL.filter(function(x){return x.id===target.slice(4);})[0]; if(!m) return null;
+    var q=[]; m.pelajaran.forEach(function(pl){ pl.langkah.forEach(function(st){ if(st.t==='cek'||st.t==='soal') q.push(st.qid); }); });
+    return {judul:'Bab: '+m.nama, sub:m.grup+' · '+m.nama, qids:q};
+  }
+  var les=lesById(target.slice(4)); if(!les) return null;
+  var q2=[]; les.langkah.forEach(function(st){ if(st.t==='cek'||st.t==='soal') q2.push(st.qid); });
+  return {judul:les.judul, sub:les.modul.grup+' · '+les.modul.nama, qids:q2};
+}
+function viewDrill(){
+  var h='<h1>Drill</h1><p class="hint">Latihan berulang satu sub-bab atau satu bab penuh — pilih jumlah soalnya. Semua soal diambil baru (angka berubah tiap soal), dan yang salah otomatis masuk Log Salah.</p>';
+  window.MODUL.forEach(function(m){
+    if(m.grup==='PANDUAN') return;
+    var rows='';
+    m.pelajaran.forEach(function(pl){
+      var nq=pl.langkah.filter(function(s){return s.t==='cek'||s.t==='soal';}).length;
+      rows+='<div class="lessonrow" onclick="go(\'drill/les:'+pl.id+'\')"><div class="num">▸</div><div><div class="ttl">'+pl.judul+'</div><div class="meta">'+(pl.sub||'')+' · '+nq+' pola soal</div></div><div class="go">drill →</div></div>';
+    });
+    h+='<div class="card"><div class="modhead"><div><div class="nama">'+m.grup+' · '+m.nama+'</div><div class="cat">'+m.catatan+'</div></div></div>'+
+       '<div class="foot" style="margin-top:10px"><button class="btn ghost sm" onclick="go(\'drill/mod:'+m.id+'\')">Drill seluruh bab ini</button></div>'+rows+'</div>';
+  });
+  app.innerHTML=h; window.scrollTo(0,0); refresh();
+}
+function viewDrillPicker(target){
+  var p=drillPool(target); if(!p){go('drill');return;}
+  var ket={10:'pemanasan (10–15 menit)',20:'latihan biasa (20–30 menit)',30:'latihan panjang',50:'drill berat (45–60 menit)'};
+  var h='<div class="crumb">Drill · '+p.sub+'</div><h1>'+p.judul+'</h1><div class="hint">Pilih jumlah soal. Tiap soal angkanya baru — ngulang 50 soal pun nggak ada yang sama persis.</div>';
+  h+='<div class="card"><div class="chips">';
+  [10,20,30,50].forEach(function(n){ h+='<button class="chip" onclick="startDrill(\''+target+'\','+n+')"><b>'+n+' soal</b> — '+ket[n]+'</button>'; });
+  h+='</div></div><div class="foot"><button class="btn ghost" onclick="go(\'drill\')">← Kembali</button></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+function startDrill(target, n){
+  var p=drillPool(target); if(!p) return;
+  var bag=[], qs=[];
+  for(var i=0;i<n;i++){
+    if(!bag.length) bag=shuffle(p.qids.slice());
+    var qid=bag.pop();
+    qs.push(materialize(qid));
+  }
+  D={judul:p.judul, sub:p.sub, target:target, n:n, qs:qs, i:0, benar:0, chosen:null, t0:Date.now(), qT:Date.now(), ms:0};
+  tandaiHari(); renderDrill();
+}
+function drillPick(k){
+  if(!D||D.chosen!==null) return;
+  var it=D.qs[D.i]; D.chosen=k; D.ms+=Date.now()-D.qT;
+  if(k===it.benar) D.benar++;
+  else { var qm=QMAP[it.qid]||{}; var e=S.log[it.qid]||{qid:it.qid,tgl:0,fase:0,ulang:0};
+    e.qid=it.qid; e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas; e.judul=qm.judul||D.judul; e.modul=D.sub;
+    e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1; S.log[it.qid]=e; save(); }
+  renderDrill();
+}
+function drillNext(){ if(!D||D.chosen===null) return; D.i++; D.chosen=null; D.qT=Date.now(); renderDrill(); }
+function mmss(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return m+':'+(s<10?'0':'')+s; }
+function renderDrill(){
+  if(D.i>=D.n){
+    var skor=Math.round(100*D.benar/D.n), total=Date.now()-D.t0, avg=Math.round(D.ms/D.n/1000);
+    var h='<div class="crumb">Drill · '+D.sub+'</div><div class="card hero"><div class="bt">Hasil drill · '+D.judul+'</div><div class="bigres">'+D.benar+'/'+D.n+'</div>'+
+      '<div class="hint">skor '+skor+'% · waktu total '+mmss(total)+' · rata-rata '+avg+' detik per soal</div>';
+    if(skor>=80) h+='<p><b>Bagus.</b> '+D.benar+' dari '+D.n+' benar.</p>';
+    else h+='<p><b>Belum.</b> Yang salah sudah masuk Log Salah → nanti muncul di Review dengan angka baru. Ulangi pelajarannya kalau masih di bawah 60%.</p>';
+    h+='<div class="foot"><button class="btn" onclick="startDrill(\''+D.target+'\','+D.n+')">Drill lagi (soal baru)</button><button class="btn ghost" onclick="go(\'drill\')">Ganti target</button><button class="btn ghost" onclick="go(\'\')">Beranda</button></div></div>';
+    app.innerHTML=h; window.scrollTo(0,0); refresh(); return;
+  }
+  var it=D.qs[D.i], k=D.chosen;
+  var h='<div class="crumb">Drill · '+D.sub+' · soal '+(D.i+1)+'/'+D.n+'</div>'+
+    '<div class="hint">Benar '+D.benar+' · waktu berjalan '+mmss(Date.now()-D.t0)+' — angka baru, tanpa lihat catatan.</div>'+
+    '<div class="step" style="margin-top:12px"><div class="tag">Soal '+(D.i+1)+'</div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
+  it.pilihan.forEach(function(o,j){ var cls='opt'; if(k!==null){ if(j===it.benar) cls+=' ok'; else if(j===k) cls+=' no'; }
+    h+='<button class="'+cls+'"'+(k!==null?' disabled':'')+' onclick="drillPick('+j+')">'+fmt(o)+'</button>'; });
+  h+='</div>';
+  if(k!==null) h+='<div class="fb '+(k===it.benar?'ok':'no')+'"><b>'+(k===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" onclick="drillNext()">'+(D.i+1<D.n?'Soal berikutnya →':'Lihat hasil →')+'</button></div>';
+  app.innerHTML=h+'</div>'; window.scrollTo(0,0); refresh();
+}
+
+/* ---------------- ROUTER ---------------- */
+function router(){
+  var h=location.hash.replace(/^#\/?/,'');
+  var parts=h.split('/');
+  var v=parts[0], a=parts[1];
+  L=null; U=null; R=null;
+  if(v==='pelajaran'&&a) openLesson(a);
+  else if(v==='uji'&&a) openUji(a);
+  else if(v==='drill'){ if(a) viewDrillPicker(a); else viewDrill(); }
+  else if(v==='prosedur') viewProsedur();
+  else if(v==='cek'&&a) openCek(a);
+  else if(v==='review') openReview();
+  else if(v==='log') viewLog();
+  else if(v==='panduan') viewPanduan();
+  else viewHome();
+  refresh();
+}
+window.addEventListener('hashchange',router);
+router();
+</script>
+</body>
+</html>
